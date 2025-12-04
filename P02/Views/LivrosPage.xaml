@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Livros"
+             x:Class="P02.Views.LivrosPage">
+    <VerticalStackLayout Padding="20">
+
+        <Button Text="Adicionar Novo Livro"
+                Clicked="NovoLivro_Clicked" />
+
+        <CollectionView x:Name="ListaLivros">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame BorderColor="Gray" Padding="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Nome}" FontAttributes="Bold" />
+                            <Label Text="{Binding Autor}" />
+                            <Label Text="{Binding EmailAutor}" />
+                            <Label Text="{Binding ISBN}" />
+
+                            <HorizontalStackLayout>
+                                <Button Text="Editar"
+                                        Clicked="Editar_Clicked"/>
+                                <Button Text="Excluir"
+                                        TextColor="Red"
+                                        Clicked="Excluir_Clicked"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
